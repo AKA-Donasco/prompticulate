@@ -1,0 +1,158 @@
+.Dashboard-quality-metrics {
+  width: 66%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding-left: 10px;
+  padding-right: 10px;
+
+  gap: 18px;
+}
+
+.Dashboard-quality-metric {
+  width: 100%;
+}
+
+.Dashboard-quality-metric-header {
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 8px;
+}
+
+.Dashboard-quality-metric-name {
+  width: 45%;
+
+  color: #d8dce8;
+
+  font-size: 15px;
+
+  margin: 0;
+}
+
+.Dashboard-quality-metric-value {
+  width: 15%;
+
+  color: #d8dce8;
+
+  font-size: 14px;
+
+  text-align: right;
+
+  margin: 0;
+}
+
+/* status colours */
+
+.Dashboard-quality-metric-row {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.Dashboard-quality-metric-name {
+  min-width: 90px;
+  max-width: 90px;
+
+  margin: 0;
+
+  color: #d7dbe7;
+
+  font-size: 14px;
+}
+
+.Dashboard-quality-progress-background {
+  width: 140px; /* adjust until it matches your design */
+  height: 8px;
+
+  border-radius: 999px;
+  background: #252b3b;
+  overflow: hidden;
+
+  flex-shrink: 0;
+}
+
+.Dashboard-quality-progress-fill-clarity {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #7c3aed 0%, #9d4edd 45%, #c084fc 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+
+  transition: width 0.8s ease;
+}
+
+.Dashboard-quality-progress-fill-specificity {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #3b82f6 0%, #4faeff 45%, #7dd3fc 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+
+  transition: width 0.8s ease;
+}
+
+.Dashboard-quality-progress-fill-completeness {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #22d3ee 0%, #3dd9ff 45%, #6ee7f9 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+
+  transition: width 0.8s ease;
+}
+
+.Dashboard-quality-progress-fill-structure {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #8b5cf6 0%, #7c7cff 50%, #60a5fa 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+
+  transition: width 0.8s ease;
+}
+
+.Dashboard-quality-progress-fill-reliability {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #f97316 0%, #fb923c 45%, #fbbf24 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+
+  transition: width 0.8s ease;
+}
+
+.Dashboard-quality-progress-fill-ambiguity {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #ec4899 0%, #f43f5e 45%, #fb7185 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+
+  transition: width 0.8s ease;
+}
+
+.Dashboard-quality-metric-value {
+  width: 42px;
+
+  text-align: right;
+
+  margin: 0;
+
+  color: white;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}

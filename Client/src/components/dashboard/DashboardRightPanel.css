@@ -1,0 +1,218 @@
+.Dashboard-right-panel {
+  width: 25%;
+  height: 100%;
+  background: #11151f;
+  border-radius: 15px;
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  padding: 1%;
+}
+
+.Dashboard-right-panel-wrap {
+  width: 100%;
+  height: 98%;
+  display: flex;
+  flex-direction: column;
+}
+
+.Dashboard-right-panel-main-block {
+  display: flex;
+  flex-direction: row;
+  width: 60%;
+  height: 40px;
+  margin-bottom: 15px;
+}
+
+.Dashboard-right-panel-main-title {
+  font-size: 1.15rem;
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.Dashboard-right-panel-main-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 15px;
+}
+
+.Dashboard-right-panel-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  margin-top: 2px;
+}
+
+.Dashboard-card-risks-top {
+  width: 100%;
+  height: 20%;
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+.Dashboard-card-risks-title-block {
+  width: 80%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.Dashboard-counter {
+  width: 20px;
+  height: 20px;
+  border-radius: 15px;
+  background: #22293a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  margin-left: 30%;
+  margin-top: 2%;
+}
+
+.Dashboard-counter-number {
+  font-size: 0.75rem;
+}
+
+.Dashboard-card-risks-bottom {
+  width: 100%;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.Dashboard-scrollable-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+}
+
+.Dashboard-risk-block {
+  width: 100%;
+  height: 30%;
+  margin-bottom: 5px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+  padding: 5px;
+}
+
+.Dashboard-risk-icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border-radius: 10px;
+}
+
+.Dashboard-risk-type-title {
+  color: #91969f;
+  font-size: 0.8rem;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.Dashboard-risk-type-title-cover {
+  width: fit-content;
+  min-width: 55%;
+}
+
+.Dashboard-counter-info {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 15px;
+  background: #22293a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-self: center;
+  margin-bottom: 22px;
+  margin-left: 8px;
+}
+
+.Dashboard-counter-text {
+  font-size: 0.75rem;
+  color: hsl(220, 6%, 46%);
+}
+
+.Dashboard-counter-text:hover {
+  cursor: default;
+}
+
+.Dashboard-interpretation-probability {
+  margin-left: 20%;
+  font-size: 0.95rem;
+  color: #6e737d;
+}
+
+.Dashboard-right-panel-img-misinterpretations {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  margin-top: 5px;
+}
+
+.Dashboard-assumption-high {
+  color: #ef4444;
+}
+
+.Dashboard-assumption-medium {
+  color: #f59e0b;
+}
+
+.Dashboard-assumption-low {
+  color: #22c55e;
+}
+
+.Dashboard-assumption-importance {
+  width: 65px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.Dashboard-scrollable-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.Dashboard-scrollable-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.Dashboard-scrollable-list::-webkit-scrollbar-thumb {
+  background: rgba(130, 120, 255, 0.35);
+  border-radius: 999px;
+}
+
+.Dashboard-scrollable-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(130, 120, 255, 0.6);
+}
+
+.Dashboard-card-assumptions-top {
+  width: 100%;
+  height: 12%;
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.Dashboard-assumption-icon {
+  width: 25px;
+  height: 25px;
+  border-radius: 15px;
+}
+
+.Dashboard-card-assumptions-title-block {
+  width: 80%;
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+}

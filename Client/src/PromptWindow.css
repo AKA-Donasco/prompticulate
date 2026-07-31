@@ -1,0 +1,59 @@
+.promptWindow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.promptWindow-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.promptWindow-content {
+  position: relative;
+  z-index: 1;
+  width: 80%;
+  height: 60%;
+  padding: 2rem;
+  background: #111127;
+  border-radius: 32px;
+  border: 1px solid white;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+}
+
+.promptWindow-content-top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.prompt-send {
+  width: 25%;
+  height: 95px;
+  margin-top: 3%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  background: url("/ai-vision.svg") center/cover no-repeat;
+  font-size: 1.5rem;
+  color: white;
+  z-index: 4;
+}
+
+.prompt-send:hover {
+  transform: scale(1.03) translateY(-3px);
+  color: aqua;
+  cursor: pointer;
+}
+
+.promptWindow-firstText {
+  margin-top: 4rem;
+  text-align: center;
+  font-size: 2.25rem;
+  min-height: 4rem;
+}

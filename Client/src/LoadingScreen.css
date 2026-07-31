@@ -1,0 +1,236 @@
+.loading-screen-backdrop {
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.loading-card {
+  position: relative;
+  z-index: 1;
+  width: 40%;
+  height: 60%;
+  padding: 2rem;
+  background: url("/ai-vision.svg") center/cover no-repeat;
+  border-radius: 32px;
+  border: 1px solid white;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-swipeUp-content {
+  margin: 10% auto 0;
+  height: 40%;
+  width: 60%;
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-swipeUp-content-word {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
+}
+
+.loading-swipeUp-content-word-top {
+  top: 10%;
+  font-size: 1.35rem;
+  font-weight: 200;
+  opacity: 0.35;
+  animation: revolver-rise-top 4s ease both;
+}
+
+.loading-swipeUp-content-word-main {
+  top: 50%;
+  font-size: 2.4rem;
+  font-weight: 400;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  animation: revolver-rise-main 4s ease both;
+}
+
+.loading-swipeUp-content-word-bottom {
+  bottom: 10%;
+  font-size: 1.35rem;
+  font-weight: 200;
+  opacity: 0.35;
+  animation: revolver-rise-bottom 4s ease both;
+}
+
+.loading-card-fan {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  width: 78%;
+  height: 9rem;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.loading-card-fan-card {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 88px;
+  height: 124px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.1)
+  );
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  transform: translateX(calc(-50% + var(--stack-x, 0px)))
+    translateY(calc(140px + var(--stack-y, 0px))) rotate(var(--rot, 0deg))
+    scale(0.72);
+  opacity: 0;
+  animation: fan-card-rise 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.loading-card-fan-card-0 {
+  --rot: -20deg;
+  --stack-x: 0px;
+  --stack-y: 0px;
+  --spread-x: -86px;
+  --cluster-x: -24px;
+  animation-delay: 0.08s;
+}
+
+.loading-card-fan-card-1 {
+  --rot: -10deg;
+  --stack-x: 0px;
+  --stack-y: 8px;
+  --spread-x: -46px;
+  --cluster-x: -12px;
+  animation-delay: 0.04s;
+}
+
+.loading-card-fan-card-2 {
+  --rot: 0deg;
+  --stack-x: 0px;
+  --stack-y: 16px;
+  --spread-x: 0px;
+  --cluster-x: 0px;
+  animation-delay: 0s;
+}
+
+.loading-card-fan-card-3 {
+  --rot: 10deg;
+  --stack-x: 0px;
+  --stack-y: 8px;
+  --spread-x: 46px;
+  --cluster-x: 12px;
+  animation-delay: 0.04s;
+}
+
+.loading-card-fan-card-4 {
+  --rot: 20deg;
+  --stack-x: 0px;
+  --stack-y: 0px;
+  --spread-x: 86px;
+  --cluster-x: 24px;
+  animation-delay: 0.08s;
+}
+
+.loading-in-text {
+  margin-top: 10%;
+  margin-left: 35%;
+  font-size: 2.1rem;
+  font-weight: 400;
+}
+
+@keyframes revolver-rise-top {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px);
+  }
+  to {
+    opacity: 0.35;
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+@keyframes revolver-rise-main {
+  from {
+    opacity: 0.35;
+    transform: translate(-50%, 26px);
+    font-size: 1.35rem;
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    font-size: 2.4rem;
+  }
+}
+
+@keyframes revolver-rise-bottom {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-24px);
+  }
+  to {
+    opacity: 0.35;
+    transform: translateX(-50%) translateY(4px);
+  }
+}
+
+@keyframes fan-card-rise {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(-50% + var(--stack-x, 0px)))
+      translateY(calc(140px + var(--stack-y, 0px))) rotate(var(--rot, 0deg))
+      scale(0.72);
+  }
+  16% {
+    opacity: 0.2;
+    transform: translateX(calc(-50% + var(--stack-x, 0px)))
+      translateY(calc(90px + var(--stack-y, 0px))) rotate(var(--rot, 0deg))
+      scale(0.8);
+  }
+  34% {
+    opacity: 0.65;
+    transform: translateX(calc(-50% + var(--spread-x, 0px)))
+      translateY(calc(22px + var(--stack-y, 0px))) rotate(var(--rot, 0deg))
+      scale(0.95);
+  }
+  54% {
+    opacity: 1;
+    transform: translateX(calc(-50% + var(--spread-x, 0px)))
+      translateY(calc(-6px + var(--stack-y, 0px))) rotate(var(--rot, 0deg))
+      scale(1);
+  }
+  74% {
+    opacity: 0.9;
+    transform: translateX(calc(-50% + var(--cluster-x, 0px)))
+      translateY(calc(18px + var(--stack-y, 0px))) rotate(0deg) scale(0.96);
+  }
+  90% {
+    opacity: 0.15;
+    transform: translateX(calc(-50% + var(--cluster-x, 0px)))
+      translateY(calc(130px + var(--stack-y, 0px))) rotate(0deg) scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(-50% + var(--cluster-x, 0px)))
+      translateY(calc(140px + var(--stack-y, 0px))) rotate(0deg) scale(0.72);
+  }
+}

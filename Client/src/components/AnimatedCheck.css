@@ -1,0 +1,25 @@
+.animated-check {
+  overflow: visible;
+}
+
+.animated-check-path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+}
+
+.animate {
+  animation-name: draw-check;
+  animation-duration: 1s;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 30;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

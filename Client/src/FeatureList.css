@@ -1,0 +1,23 @@
+.feature-list {
+  list-style: none;
+}
+
+.feature-icon {
+  font-size: 1.225rem;
+  margin-right: 0.5rem;
+}
+
+.feature-item {
+  font-size: 1.225rem;
+
+  animation-duration: 7s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes slide-out {
+  50% {
+    transform: translateX(100px);
+  }
+}

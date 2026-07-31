@@ -1,0 +1,140 @@
+.Dashboard-left-panel-card-type {
+  background: #171c27;
+  border-radius: 15px;
+  margin-bottom: 5px;
+  border: 1px solid rgb(36, 38, 59);
+  display: flex;
+  flex-direction: row;
+}
+
+.Dashboard-left-panel-card-type:hover {
+  background: #171c27;
+  border-radius: 15px;
+  margin-bottom: 7px;
+  border: 1px solid rgb(36, 38, 59);
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
+  transform: scale(1.03);
+  box-shadow:
+    0 0 25px rgba(168, 85, 247, 0.35),
+    0 0 60px rgba(124, 58, 237, 0.18);
+}
+
+.Dashboard-left-panel-card-type-active {
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.18),
+    rgba(99, 102, 241, 0.08)
+  );
+
+  border: 1px solid rgba(139, 92, 246, 0.35);
+
+  box-shadow:
+    0 0 20px rgba(124, 58, 237, 0.18),
+    inset 0 0 15px rgba(139, 92, 246, 0.08);
+  border-radius: 15px;
+  margin-bottom: 7px;
+  display: flex;
+  flex-direction: row;
+}
+
+.Dashboard-left-panel {
+  min-width: 23%;
+  height: 100%;
+  background: #11151f;
+  border: 1px solid rgb(36, 38, 59);
+  padding: 2%;
+}
+
+.Dashboard-left-panel-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.Dashboard-card-prompt-diagnostics-wrapper {
+  background: linear-gradient(135deg, rgb(110, 152, 210), rgb(24, 25, 43));
+  border-radius: 15px;
+  margin-bottom: 5px;
+  padding: 1px;
+}
+.Dashboard-card-prompt-diagnostics-wrapper:hover {
+  background: linear-gradient(135deg, rgb(110, 152, 210), rgb(24, 25, 43));
+  border-radius: 15px;
+  margin-bottom: 5px;
+  padding: 1px;
+  cursor: pointer;
+}
+
+.Dashboard-card-prompt-diagnostics {
+  background: linear-gradient(
+    90deg,
+    rgb(52, 46, 95),
+    rgb(45, 39, 77),
+    rgb(34, 36, 51)
+  );
+  border-radius: 15px;
+  margin-bottom: 5px;
+  display: flex;
+  flex-direction: row;
+}
+.Dashboard-card-prompt-diagnostics:hover,
+.Dashboard-card-prompt-diagnostics-active {
+  background: linear-gradient(
+    90deg,
+    rgb(52, 46, 95),
+    rgb(45, 39, 77),
+    rgb(34, 36, 51)
+  );
+  border-radius: 15px;
+  margin-bottom: 5px;
+  display: flex;
+  flex-direction: row;
+  box-shadow:
+    0 0 25px rgba(168, 85, 247, 0.35),
+    0 0 60px rgba(124, 58, 237, 0.18);
+}
+
+.Dashboard-left-panel-title {
+  color: #6e737d;
+  margin-top: 30px;
+  font-size: 0.75rem;
+  margin-bottom: 10px;
+}
+
+.Dashboard-left-panel-workbench-clicker {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+}
+
+.Dashboard-left-panel-card-icon {
+  width: 20%;
+  height: 80%;
+  border-radius: 15px;
+  margin-top: 2%;
+  margin-left: 2%;
+}
+
+.Dashboard-left-panel-card-text {
+  width: 75%;
+  height: 50px;
+  padding-left: 4%;
+  display: flex;
+  flex-direction: column;
+}
+
+.Dashboard-left-panel-workbench-title {
+  margin-top: 6.5%;
+  font-size: 1rem;
+}
+
+.Dashboard-left-panel-workbench-subtitle {
+  margin-top: 3%;
+  font-size: 0.75rem;
+  color: #6e737d;
+}

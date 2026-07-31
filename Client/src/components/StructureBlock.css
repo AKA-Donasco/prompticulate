@@ -1,0 +1,142 @@
+.structure-block {
+  width: 100%;
+  height: fit-content;
+  text-align: center;
+}
+
+.structure-block-title {
+  font-weight: 400;
+  font-size: 2.5rem;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: #2fa7ff;
+}
+
+.structure-block-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+
+  padding: 5%;
+  width: 100%;
+  height: 100px;
+}
+
+.structure-block-button {
+  width: 30%;
+  height: 70px;
+  border-radius: 16px;
+  margin-right: 5%;
+  font-size: 1.25rem;
+  color: white;
+
+  background: rgb(2, 34, 50);
+}
+
+.structure-block-button:hover {
+  width: 30%;
+  height: 70px;
+  border-radius: 16px;
+  margin-right: 5%;
+  transform: scale(1.07) translateY(-3px);
+  font-size: 1.15rem;
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    rgba(95, 233, 255, 0.2),
+    rgba(56, 207, 255, 0.18),
+    rgba(26, 140, 255, 0.16)
+  );
+  cursor: pointer;
+}
+
+.structure-block-button-active {
+  width: 30%;
+  height: 70px;
+  border-radius: 16px;
+  margin-right: 5%;
+  transform: scale(1.07) translateY(-3px);
+  font-size: 1.15rem;
+  color: white;
+
+  background: linear-gradient(135deg, #1b8dbd 0%, #146fa8 45%, #0c4d82 100%);
+}
+
+.popular-block-buttons {
+  width: 100%;
+  height: fit-content;
+  margin-bottom: 2rem;
+}
+
+.popular-block-button {
+  width: 305px;
+  height: 100px;
+  color: white;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, #11273b 0%, #15344d 45%, #1a4161 100%);
+}
+
+.popular-block-button:hover {
+  width: 305px;
+  height: 100px;
+  color: white;
+  font-size: 1.25rem;
+  background: linear-gradient(
+    135deg,
+    rgba(95, 233, 255, 0.18),
+    rgba(56, 207, 255, 0.15),
+    rgba(26, 140, 255, 0.12)
+  );
+
+  cursor: pointer;
+  transform: translateY(-3px) scale(1.04);
+}
+
+.popular-block-button-active {
+  width: 305px;
+  height: 100px;
+  color: white;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, #1b8dbd 0%, #146fa8 45%, #0c4d82 100%);
+
+  box-shadow:
+    0 0 18px rgba(71, 212, 255, 0.35),
+    0 0 35px rgba(34, 148, 255, 0.18);
+}
+
+#formatSearch {
+  margin-top: 40px;
+  background: rgb(8, 4, 77);
+}
+
+.format-chosen-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.format-chosen {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #2fa7ff;
+  margin-top: 5rem;
+  margin-right: 5%;
+  opacity: 0;
+
+  animation-name: appear;
+  animation-duration: 1.5s;
+  animation-delay: 0.75s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}

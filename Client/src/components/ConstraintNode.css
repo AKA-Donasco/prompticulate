@@ -1,0 +1,15 @@
+.constraints-tab-title-block {
+  text-align: center;
+  width: 100%;
+  height: 200px;
+}
+
+.constraints-tab-title {
+  margin-bottom: 50px;
+}
+
+.constraint-node-title {
+  font-size: 4.5rem;
+  font-weight: 400;
+  color: rgb(235, 118, 0);
+}

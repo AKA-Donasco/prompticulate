@@ -1,0 +1,52 @@
+.structure-block-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.paper-plane {
+  width: 42px;
+  height: 42px;
+
+  transform: translateY(10px);
+}
+
+.paper-plane-fly {
+  width: 42px;
+  height: 42px;
+
+  transform: translateY(10px);
+
+  animation: planeLaunch 0.75s ease-out forwards;
+}
+
+@keyframes planeLaunch {
+  0% {
+    transform: translateY(5px) translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+
+  10% {
+    transform: translateY(5px) translate(-3px, 2px) rotate(-10deg) scale(0.94);
+  }
+
+  22% {
+    transform: translateY(5px) translate(18px, -8px) rotate(8deg) scale(1.02);
+  }
+
+  45% {
+    transform: translateY(5px) translate(90px, -28px) rotate(16deg) scale(0.96);
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(5px) translate(150px, -45px) rotate(18deg) scale(0.9);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(5px) translate(240px, -75px) rotate(22deg) scale(0.75);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,216 @@
+.search-wrapper {
+  position: relative;
+  min-height: 180px;
+  margin-top: 0.8rem;
+}
+
+.searchbar {
+  position: absolute;
+  width: min(340px, 80%);
+  height: 56px;
+  padding: 0 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: url("/ai-vision.svg") center/cover no-repeat;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 30px rgba(2, 6, 23, 0.25);
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.searchbar::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.searchbar:hover,
+.searchbar:focus {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 38px rgba(2, 6, 23, 0.28);
+}
+
+.typing-text {
+  display: inline-block;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 0.6em;
+  opacity: 1;
+  animation: blink 900ms steps(2, start) infinite;
+}
+
+#fallingCube {
+  position: absolute;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.1)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 14px 30px rgba(3, 6, 19, 0.18);
+  transform-origin: center;
+  pointer-events: none;
+  animation-duration: 7s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  z-index: 3;
+  opacity: 0.9;
+}
+
+.falling-cube-left {
+  --drop-x: 25%;
+}
+
+.falling-cube-right {
+  --drop-x: 75%;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    top: -24px;
+    left: var(--drop-x);
+    transform: translate3d(-50%, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    top: 16%;
+    left: var(--drop-x);
+    transform: translate3d(-50%, 0, 0) rotate(180deg);
+  }
+  45% {
+    top: 46%;
+    left: var(--drop-x);
+    transform: translate3d(-50%, 0, 0) rotate(720deg);
+  }
+  75% {
+    top: 78%;
+    left: calc(var(--drop-x) + 1%);
+    transform: translate3d(-50%, 0, 0) rotate(1440deg);
+  }
+  100% {
+    opacity: 0;
+    top: calc(100% + 24px);
+    left: calc(var(--drop-x) + 2%);
+    transform: translate3d(-50%, 0, 0) rotate(2160deg);
+  }
+}
+
+/* ddfff */
+
+.Dashboard-quality-status {
+  margin-left: auto;
+
+  padding: 4px 12px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+
+  font-weight: 500;
+  text-align: center;
+}
+
+.Dashboard-quality-status-excellent {
+  color: #35e6ca;
+
+  background: rgba(53, 230, 202, 0.15);
+}
+
+.Dashboard-quality-status-good {
+  color: #4fb7ff;
+
+  background: rgba(79, 183, 255, 0.15);
+}
+
+.Dashboard-quality-status-strong {
+  color: #8d9cff;
+
+  background: rgba(141, 156, 255, 0.15);
+}
+
+.Dashboard-quality-status-needs-work {
+  color: #ffad42;
+
+  background: rgba(255, 173, 66, 0.15);
+}
+
+.Dashboard-quality-status-high {
+  color: #ff6685;
+
+  background: rgba(255, 102, 133, 0.15);
+}
+
+.Dashboard-quality-status-medium {
+  color: #e1740f;
+
+  background: rgba(126, 74, 9, 0.15);
+}
+
+.Dashboard-quality-status-low {
+  color: #059a8e;
+
+  background: rgba(9, 126, 130, 0.15);
+}
+
+.Dashboard-card-body {
+  background: #171c27;
+  border-radius: 15px;
+  margin-bottom: 5px;
+}
+
+.Dashboard-right-panel-card {
+  background: #171c27;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.Dashboard-main-panel-card-type {
+  background: #11151f;
+  border-radius: 15px;
+  margin-bottom: 5px;
+}
+
+.Dashboard-background {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background: #090b12;
+  z-index: 0;
+}
+
+.Dashboard-center-align {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 5px;
+}
+
+.Dashboard-panels {
+  width: 100%;
+  height: 90%;
+  display: flex;
+  flex-direction: row;
+}

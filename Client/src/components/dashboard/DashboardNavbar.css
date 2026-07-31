@@ -1,0 +1,109 @@
+.Dashboard-navbar {
+  width: 100%;
+  height: 10%;
+  background: linear-gradient(
+    90deg,
+    rgb(28, 35, 50),
+    rgb(19, 22, 33),
+    rgb(19, 22, 33)
+  );
+  border: 1px solid rgb(36, 38, 59);
+  display: flex;
+  flex-direction: row;
+  padding-left: 2%;
+  padding-right: 2%;
+}
+
+.Dashboard-navbar-logo-block {
+  height: 60px;
+  width: 20%;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: row;
+}
+
+.Dashboard-navbar-icon-aiforai {
+  width: 55px;
+  height: 60px;
+  border-radius: 15px;
+}
+
+.Dashboard-main-logo-title {
+  font-family: "SF Pro Rounded", "Plus Jakarta Sans", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  color: #f8fafc;
+}
+
+.Dashboard-tabswitch {
+  margin-left: 15%;
+  margin-top: 15px;
+  background: rgb(32, 35, 47);
+  width: 25%;
+  padding-left: 1%;
+  padding-right: 1%;
+  height: 50px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: row;
+}
+.Dashboard-small-img {
+  width: 20%;
+  height: 30px;
+  border-radius: 15px;
+}
+
+.Dashboard-tabswitch-diagnostics {
+  width: 50%;
+  margin-top: 10px;
+  height: fit-content;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: row;
+  padding-left: 5px;
+}
+
+.Dashboard-tabswitch-diagnostics-active {
+  width: 50%;
+  margin-top: 10px;
+  height: fit-content;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: row;
+  padding-left: 5px;
+  background: rgb(37, 38, 60);
+}
+
+.Dashboard-tabswitch-diagnostics:hover,
+.Dashboard-tabswitch-workbench:hover {
+  width: 50%;
+  margin-top: 10px;
+  height: fit-content;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: row;
+  padding-left: 5px;
+  cursor: pointer;
+}
+
+.Dashboard-tabswitch-workbench {
+  width: 50%;
+  margin-top: 10px;
+  height: fit-content;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: row;
+  padding-left: 5px;
+}
+
+.Dashboard-tabswitch-workbench-active {
+  width: 50%;
+  margin-top: 10px;
+  height: fit-content;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: row;
+  padding-left: 5px;
+  background: rgb(37, 38, 60);
+}
