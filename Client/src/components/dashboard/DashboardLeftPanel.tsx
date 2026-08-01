@@ -114,12 +114,19 @@ export default function DashboardLeftPanelSection({
           height="10%"
           bodyClass="Dashboard-left-panel-card-type"
         >
-          <img src={item.icon} className="Dashboard-left-panel-card-icon" />
-          <div className="Dashboard-left-panel-card-text">
-            <p className="Dashboard-left-panel-workbench-title">{item.title}</p>
-            <p className="Dashboard-left-panel-workbench-subtitle">
-              {item.subtitle}
-            </p>
+          <div
+            className="Dashboard-quick-actions-open-workbench"
+            onClick={() => onTabChange("direction")}
+          >
+            <img src={item.icon} className="Dashboard-left-panel-card-icon" />
+            <div className="Dashboard-left-panel-card-text">
+              <p className="Dashboard-left-panel-workbench-title">
+                {item.title}
+              </p>
+              <p className="Dashboard-left-panel-workbench-subtitle">
+                {item.subtitle}
+              </p>
+            </div>
           </div>
         </DashboardCard>
       ))}

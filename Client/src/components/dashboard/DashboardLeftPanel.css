@@ -97,6 +97,14 @@
     0 0 60px rgba(124, 58, 237, 0.18);
 }
 
+.Dashboard-quick-actions-open-workbench {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+}
+
 .Dashboard-left-panel-title {
   color: #6e737d;
   margin-top: 30px;

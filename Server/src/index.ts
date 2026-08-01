@@ -22,21 +22,33 @@ app.get("/", (req, res) => {
 });
 
 app.post("/api/improve", async (req, res) => {
-  const DEV_MODE = true;
+  const DEV_MODE = process.env.DEV_MODE === "true";
+  let success = false;
+  let i = 0;
   if (!DEV_MODE) {
-    try {
-      const { prompt } = req.body;
+    while (!success && i < 3) {
+      if (i > 3) {
+        console.log("Max attempts reached. Returning mock workbench.");
+        return res.json({
+          success: true,
+          ...mockWorkbench,
+        });
+      }
+      i++;
+      console.log(`Attempting to improve prompt... (Attempt ${i})`);
+      try {
+        const { prompt } = req.body;
 
-      const completion = await openai.chat.completions.create({
-        model: "openrouter/free",
-        response_format: {
-          type: "json_object",
-        },
-        max_completion_tokens: 2500,
-        messages: [
-          {
-            role: "system",
-            content: `You are the AI analysis engine behind AIforAI.
+        const completion = await openai.chat.completions.create({
+          model: "openrouter/free",
+          response_format: {
+            type: "json_object",
+          },
+          max_completion_tokens: 2500,
+          messages: [
+            {
+              role: "system",
+              content: `You are the AI analysis engine behind AIforAI.
 
 Your task is NOT to improve the user's prompt.
 
@@ -276,47 +288,48 @@ Keep all text concise.
 Never invent information about the user's intent beyond what is reasonably inferable.
 
 Return valid JSON only.`,
-          },
-          {
-            role: "user",
-            content: `Analyse the following prompt and return the JSON described above. Prompt:${prompt}`,
-          },
-        ],
-      });
-
-      const content =
-        completion.choices[0].message.content ?? "{'direction':[]}";
-      if (!content) {
-        throw new Error("AI returned empty response");
-      }
-
-      let parsedData;
-
-      try {
-        parsedData = JSON.parse(content);
-      } catch (error) {
-        console.error("Invalid JSON from AI:", content);
-        throw new Error("AI response was not valid JSON");
-      }
-
-      res.json({
-        success: true,
-        direction: parsedData.direction,
-        structure: parsedData.structure,
-        constraints: parsedData.constraints,
-        examples: parsedData.examples,
-        refine: parsedData.refine,
-      });
-    } catch (error: any) {
-      if (error.status === 429) {
-        console.log("AI quota exceeded");
-        return res.status(429).json({
-          success: false,
-          message: "AI quota exceeded. Try again later.",
+            },
+            {
+              role: "user",
+              content: `Analyse the following prompt and return the JSON described above. Prompt:${prompt}`,
+            },
+          ],
         });
-      }
 
-      console.log(error);
+        const content = completion.choices[0].message.content ?? "{}";
+        if (!content) {
+          throw new Error("AI returned empty response");
+        }
+
+        let parsedData;
+
+        try {
+          parsedData = JSON.parse(content);
+          success = true;
+        } catch (error) {
+          console.error("Invalid JSON from AI:", content);
+          throw new Error("AI response was not valid JSON");
+        }
+
+        return res.json({
+          success: true,
+          direction: parsedData.direction,
+          structure: parsedData.structure,
+          constraints: parsedData.constraints,
+          examples: parsedData.examples,
+          refine: parsedData.refine,
+        });
+      } catch (error: any) {
+        if (error.status === 429) {
+          console.log("AI quota exceeded");
+          return res.status(429).json({
+            success: false,
+            message: "AI quota exceeded. Try again later.",
+          });
+        }
+
+        console.log(error);
+      }
     }
   } else {
     return res.json({
@@ -327,21 +340,33 @@ Return valid JSON only.`,
 });
 
 app.post("/api/analyse", async (req, res) => {
-  const DEV_MODE = true;
+  const DEV_MODE = process.env.DEV_MODE === "true";
+  let success = false;
+  let i = 0;
   if (!DEV_MODE) {
-    try {
-      const { prompt } = req.body;
+    while (!success && i < 3) {
+      if (i + 1 > 3) {
+        console.log("Max attempts reached. Returning mock diagnostics.");
+        return res.json({
+          success: true,
+          ...mockDiagnostics,
+        });
+      }
+      i++;
+      console.log(`Attempting to analyse prompt... (Attempt ${i})`);
+      try {
+        const { prompt } = req.body;
 
-      const completion = await openai.chat.completions.create({
-        model: "openrouter/free",
-        response_format: {
-          type: "json_object",
-        },
-        max_completion_tokens: 2500,
-        messages: [
-          {
-            role: "system",
-            content: `You are the AIforAI Prompt Diagnostics Engine.
+        const completion = await openai.chat.completions.create({
+          model: "openrouter/free",
+          response_format: {
+            type: "json_object",
+          },
+          max_completion_tokens: 2500,
+          messages: [
+            {
+              role: "system",
+              content: `You are the AIforAI Prompt Diagnostics Engine.
 
 Your task is NOT to improve, rewrite, or answer the user's prompt.
 
@@ -453,47 +478,49 @@ General Rules
 - Be objective and internally consistent.
 - Analyse only.
 - Never recommend improvements or rewrite the prompt.`,
-          },
-          {
-            role: "user",
-            content: `Analyse the following prompt and return the JSON described above. Prompt:${prompt}`,
-          },
-        ],
-      });
-
-      const content = completion.choices[0].message.content ?? "";
-
-      if (!content) {
-        throw new Error("AI returned empty response");
-      }
-
-      let parsedData;
-
-      try {
-        parsedData = JSON.parse(content);
-      } catch (error) {
-        console.error("Invalid JSON from AI:", content);
-        throw new Error("AI response was not valid JSON");
-      }
-      return res.json({
-        success: true,
-        health: parsedData.health,
-        quality: parsedData.quality,
-        risks: parsedData.risks,
-        misinterpretations: parsedData.misinterpretations,
-        confidence: parsedData.confidence,
-        assumptions: parsedData.assumptions,
-      });
-    } catch (error: any) {
-      if (error.status === 429) {
-        console.log("AI quota exceeded");
-        return res.status(429).json({
-          success: false,
-          message: "AI quota exceeded. Try again later.",
+            },
+            {
+              role: "user",
+              content: `Analyse the following prompt and return the JSON described above. Prompt:${prompt}`,
+            },
+          ],
         });
-      }
 
-      console.log(error);
+        const content = completion.choices[0].message.content ?? "";
+
+        if (!content) {
+          throw new Error("AI returned empty response");
+        }
+
+        let parsedData;
+
+        try {
+          parsedData = JSON.parse(content);
+          success = true;
+        } catch (error) {
+          console.error("Invalid JSON from AI:", content);
+          throw new Error("AI response was not valid JSON");
+        }
+        return res.json({
+          success: true,
+          health: parsedData.health,
+          quality: parsedData.quality,
+          risks: parsedData.risks,
+          misinterpretations: parsedData.misinterpretations,
+          confidence: parsedData.confidence,
+          assumptions: parsedData.assumptions,
+        });
+      } catch (error: any) {
+        if (error.status === 429) {
+          console.log("AI quota exceeded");
+          return res.status(429).json({
+            success: false,
+            message: "AI quota exceeded. Try again later.",
+          });
+        }
+
+        console.log(error);
+      }
     }
   } else {
     return res.json({
