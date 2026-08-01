@@ -108,6 +108,9 @@ Each tab represents one dimension of a prompt rather than one giant rewrite butt
 
 ### Direction
 
+<img width="1470" height="834" alt="image" src="https://github.com/user-attachments/assets/f8a8d657-593b-4a9d-96ba-71a18b41ca61" />
+
+
 Every prompt starts with intent.
 
 This tab focuses on what the AI is actually being asked to accomplish.
@@ -117,6 +120,9 @@ Instead of rewriting sentences, it helps clarify objectives, purpose and desired
 ---
 
 ### Structure
+
+<img width="1470" height="834" alt="image" src="https://github.com/user-attachments/assets/4c6e3510-c84b-4868-815c-a9f06f3e1e81" />
+
 
 Great prompts are organised.
 
